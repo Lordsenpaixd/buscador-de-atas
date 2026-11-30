@@ -18,6 +18,7 @@ Não há servidor/back-end: o navegador chama a API do PNCP diretamente (ela lib
 | `index.html`   | Página                                         |
 | `styles.css`   | Visual (responsivo, funciona no celular)       |
 | `app.js`       | Integração com a API do PNCP, filtros e PDF    |
+| `tema.js`      | Alternância entre modo claro e modo escuro     |
 | `servidor.ps1` | Servidor local opcional para testes no Windows |
 
 ## Rodar localmente
@@ -59,7 +60,7 @@ O arquivo `.nojekyll` faz o GitHub servir os arquivos como estão, sem processam
 
 - **Netlify Drop**: arraste a pasta em https://app.netlify.com/drop.
 - **Vercel / Cloudflare Pages / hospedagem própria (Apache, Nginx, IIS)**: copie
-  `index.html`, `styles.css` e `app.js` para a pasta pública.
+  `index.html`, `styles.css`, `app.js` e `tema.js` para a pasta pública.
 
 ## Como o valor é obtido
 

@@ -7,12 +7,28 @@
   <meta name="description" content="Busque atas de registro de preço publicadas no PNCP, filtre por valor e baixe o PDF.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5eff'/%3E%3Cpath d='M9 8h10l4 4v12H9z' fill='%23fff'/%3E%3Cpath d='M12 15h8M12 19h8' stroke='%231f5eff' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Aplica o tema salvo antes de renderizar, para evitar "piscar" no carregamento.
+    (function () {
+      try {
+        var t = localStorage.getItem('tema');
+        if (t === 'claro' || t === 'escuro') document.documentElement.dataset.theme = t === 'escuro' ? 'dark' : 'light';
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="topo">
-    <div class="container">
-      <h1>Buscador de Atas de Registro de Preço</h1>
-      <p class="subtitulo">Dados oficiais do <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas (PNCP)</a></p>
+    <div class="container topo-conteudo">
+      <div>
+        <h1>Buscador de Atas de Registro de Preço</h1>
+        <p class="subtitulo">Dados oficiais do <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas (PNCP)</a></p>
+      </div>
+      <button type="button" id="btn-tema" class="btn-tema" aria-label="Alternar modo claro/escuro">
+        <svg class="icone-sol" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="icone-lua" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        <span class="btn-tema-texto">Modo escuro</span>
+      </button>
     </div>
   </header>
 
@@ -126,6 +142,7 @@
     </article>
   </template>
 
+  <script src="tema.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

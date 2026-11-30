@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador de Atas de Registro de Preço</title>
+  <meta name="description" content="Busque atas de registro de preço publicadas no PNCP, filtre por valor e baixe o PDF.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f5eff'/%3E%3Cpath d='M9 8h10l4 4v12H9z' fill='%23fff'/%3E%3Cpath d='M12 15h8M12 19h8' stroke='%231f5eff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <h1>Buscador de Atas de Registro de Preço</h1>
+      <p class="subtitulo">Dados oficiais do <a href="https://pncp.gov.br" target="_blank" rel="noopener">Portal Nacional de Contratações Públicas (PNCP)</a></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="form-busca" class="painel" autocomplete="off">
+      <div class="linha">
+        <label class="campo campo-largo">
+          <span>Palavra-chave</span>
+          <input id="q" type="search" placeholder="Ex.: notebook, papel A4, combustível, limpeza…">
+        </label>
+        <label class="campo">
+          <span>UF</span>
+          <select id="uf">
+            <option value="">Todas</option>
+          </select>
+        </label>
+        <label class="campo">
+          <span>Situação</span>
+          <select id="status">
+            <option value="vigente">Vigentes</option>
+            <option value="todos">Todas</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="linha">
+        <label class="campo">
+          <span>Valor mínimo (R$)</span>
+          <input id="valor-min" type="text" inputmode="decimal" placeholder="0,00">
+        </label>
+        <label class="campo">
+          <span>Valor máximo (R$)</span>
+          <input id="valor-max" type="text" inputmode="decimal" placeholder="Sem limite">
+        </label>
+        <label class="campo">
+          <span>Ordenar por</span>
+          <select id="ordenacao">
+            <option value="-data">Mais recentes</option>
+            <option value="relevancia">Relevância</option>
+            <option value="data">Mais antigas</option>
+          </select>
+        </label>
+        <div class="campo acoes">
+          <button type="submit" class="btn btn-primario" id="btn-buscar">Buscar atas</button>
+          <button type="button" class="btn btn-secundario" id="btn-limpar">Limpar</button>
+        </div>
+      </div>
+      <p id="erro-form" class="erro-form" hidden></p>
+    </form>
+
+    <section id="status-busca" class="status-busca" aria-live="polite"></section>
+
+    <div id="barra-resultados" class="barra-resultados" hidden>
+      <span id="contador"></span>
+      <label class="ordenar-exibidos">
+        Ordenar exibidos:
+        <select id="ordem-local">
+          <option value="">Padrão da busca</option>
+          <option value="valor-desc">Maior valor</option>
+          <option value="valor-asc">Menor valor</option>
+        </select>
+      </label>
+    </div>
+
+    <section id="resultados" class="resultados"></section>
+
+    <div class="mais">
+      <button type="button" class="btn btn-secundario" id="btn-mais" hidden>Carregar mais resultados</button>
+    </div>
+
+    <p class="nota">
+      <strong>Sobre o valor:</strong> o PNCP não publica um valor próprio para cada ata. O valor exibido é o
+      <em>valor total homologado</em> da licitação que originou a ata (ou o <em>valor estimado</em>, quando ainda não há homologação).
+      Quando uma licitação gera várias atas (uma por fornecedor), o valor corresponde ao total da licitação.
+    </p>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">Fonte: API pública do PNCP · Este site não é oficial do Governo Federal.</div>
+  </footer>
+
+  <template id="tpl-card">
+    <article class="card">
+      <div class="card-topo">
+        <div class="card-titulo">
+          <h2 class="titulo"></h2>
+          <span class="selo"></span>
+        </div>
+        <div class="valor-box">
+          <span class="valor-rotulo"></span>
+          <strong class="valor"></strong>
+        </div>
+      </div>
+      <p class="objeto"></p>
+      <dl class="detalhes">
+        <div><dt>Órgão</dt><dd class="orgao"></dd></div>
+        <div><dt>Unidade</dt><dd class="unidade"></dd></div>
+        <div><dt>Local</dt><dd class="local"></dd></div>
+        <div><dt>Vigência</dt><dd class="vigencia"></dd></div>
+        <div><dt>Modalidade</dt><dd class="modalidade"></dd></div>
+        <div><dt>Id PNCP</dt><dd class="controle"></dd></div>
+      </dl>
+      <div class="card-acoes">
+        <button type="button" class="btn btn-primario btn-pdf">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>
+          Baixar PDF
+        </button>
+        <a class="btn btn-secundario link-pncp" target="_blank" rel="noopener">Ver no PNCP</a>
+      </div>
+      <div class="arquivos" hidden></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

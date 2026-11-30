@@ -1,0 +1,5 @@
+# Configuracoes locais do Claude Code / editor
+.claude/
+.vscode/
+Thumbs.db
+Desktop.ini
